@@ -1,0 +1,397 @@
+.codeRefactoring {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.refactoringForm {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+}
+
+.formHeader {
+  margin-bottom: 24px;
+}
+
+.formHeader h2 {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  color: #333;
+}
+
+.formHeader p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.formLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+.languageSelect {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  transition: border-color 0.2s ease;
+}
+
+.languageSelect:focus {
+  outline: none;
+  border-color: #28a745;
+  box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+}
+
+.codeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+
+.codeActions {
+  display: flex;
+  gap: 8px;
+}
+
+.exampleButton,
+.clearButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  color: #555;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.exampleButton:hover,
+.clearButton:hover:not(:disabled) {
+  border-color: #28a745;
+  color: #28a745;
+  background: #f8f9fa;
+}
+
+.clearButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.instructionsInput {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+.instructionsInput:focus {
+  outline: none;
+  border-color: #28a745;
+  box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+}
+
+.codeEditorContainer {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+}
+
+.resizableContainer {
+  display: flex;
+  height: 400px;
+  position: relative;
+}
+
+.codeEditorPanel {
+  min-width: 100px;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.1s ease;
+}
+
+.refactoredPanel {
+  min-width: 100px;
+  background: #f8f9fa;
+  border-left: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.1s ease;
+}
+
+.resizeHandle {
+  width: 8px;
+  background: #e0e0e0;
+  cursor: col-resize;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.resizeHandle:hover {
+  background: #d0d0d0;
+}
+
+.resizeHandleInner {
+  font-size: 8px;
+  color: #999;
+  letter-spacing: 1px;
+  user-select: none;
+  background: white;
+  padding: 2px 4px;
+  border-radius: 2px;
+  border: 1px solid #ddd;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.originalHeader {
+  padding: 12px 16px;
+  background: #f0f2f5;
+  border-bottom: 1px solid #e0e0e0;
+  font-weight: 500;
+}
+
+.originalHeader h4 {
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.refactoredHeader {
+  padding: 12px 16px;
+  background: #e8f5e8;
+  border-bottom: 1px solid #e0e0e0;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.refactoredHeader h4 {
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.headerActions {
+  display: flex;
+  gap: 8px;
+}
+
+.copyBtn,
+.downloadBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid #28a745;
+  border-radius: 4px;
+  background: white;
+  color: #28a745;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.copyBtn:hover,
+.downloadBtn:hover {
+  background: #28a745;
+  color: white;
+}
+
+.refactoredContent {
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.formActions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.refactorButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.refactorButton:hover:not(:disabled) {
+  background: #218838;
+}
+
+.refactorButton:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.resetButton {
+  padding: 12px 20px;
+  background: transparent;
+  color: #666;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.resetButton:hover {
+  background: #f5f5f5;
+  border-color: #28a745;
+  color: #28a745;
+}
+
+.spinnerSm {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.improvementsContainer {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+}
+
+.improvementsContainer h3 {
+  margin: 0 0 16px 0;
+  font-size: 18px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.improvementsSection h4 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.improvementsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 0;
+  margin: 0;
+}
+
+.improvementItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+  padding: 0;
+  list-style: none;
+}
+
+.checkIcon {
+  color: #28a745;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.explanation {
+  color: #555;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+.explanation p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .codeRefactoring {
+    padding: 16px;
+  }
+  
+  .refactoringForm {
+    padding: 20px;
+  }
+  
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+  
+  .codeHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .resizableContainer {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  .refactoredPanel {
+    border-left: none;
+    border-top: 1px solid #e0e0e0;
+  }
+  
+  .resizeHandle {
+    width: 100%;
+    height: 4px;
+    cursor: row-resize;
+  }
+}

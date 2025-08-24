@@ -1,0 +1,403 @@
+.codeExplanation {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.explanationForm {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+}
+
+.formHeader {
+  margin-bottom: 24px;
+}
+
+.formHeader h2 {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  color: #333;
+}
+
+.formHeader p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.formLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+.languageSelect {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  transition: border-color 0.2s ease;
+}
+
+.languageSelect:focus {
+  outline: none;
+  border-color: #007acc;
+  box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.1);
+}
+
+.codeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+
+.codeActions {
+  display: flex;
+  gap: 8px;
+}
+
+.exampleButton,
+.clearButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  color: #555;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.exampleButton:hover,
+.clearButton:hover:not(:disabled) {
+  border-color: #007acc;
+  color: #007acc;
+  background: #f8f9fa;
+}
+
+.clearButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.codeEditorContainer {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+}
+
+.resizableContainer {
+  display: flex;
+  height: 400px;
+  position: relative;
+}
+
+.codeEditorPanel {
+  min-width: 100px;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.1s ease;
+}
+
+.explanationPanel {
+  min-width: 100px;
+  background: #f8f9fa;
+  border-left: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.1s ease;
+}
+
+.resizeHandle {
+  width: 8px;
+  background: #e0e0e0;
+  cursor: col-resize;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.resizeHandle:hover {
+  background: #d0d0d0;
+}
+
+.resizeHandleInner {
+  font-size: 8px;
+  color: #999;
+  letter-spacing: 1px;
+  user-select: none;
+  background: white;
+  padding: 2px 4px;
+  border-radius: 2px;
+  border: 1px solid #ddd;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.explanationHeader {
+  padding: 12px 16px;
+  background: #f0f2f5;
+  border-bottom: 1px solid #e0e0e0;
+  font-weight: 500;
+}
+
+.explanationHeader h4 {
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.formActions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.explainButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: #007acc;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.explainButton:hover:not(:disabled) {
+  background: #005a9e;
+}
+
+.explainButton:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.spinnerSm {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.explanationResult {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.resultHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e0e0e0;
+  background: #f8f9fa;
+}
+
+.resultHeader h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.complexityBadge {
+  color: white;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.codeAnalysisContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 400px;
+}
+
+.codeSection, .explanationSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.codeSection {
+  border-right: 1px solid #e0e0e0;
+}
+
+.sectionHeader {
+  padding: 16px 20px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e0e0e0;
+  font-weight: 500;
+  color: #333;
+}
+
+.sectionHeader h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.explanationContent {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.explanationText {
+  margin: 0;
+  color: #555;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.explanationParagraph {
+  margin: 0 0 12px 0;
+  color: #555;
+  line-height: 1.6;
+}
+
+.bulletPoint {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0;
+  color: #555;
+  line-height: 1.5;
+}
+
+.bullet {
+  color: #007acc;
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.overviewSection,
+.breakdownSection {
+  margin-bottom: 24px;
+}
+
+.overviewSection h4,
+.breakdownSection h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.explanationText {
+  margin: 0;
+  color: #555;
+  line-height: 1.7;
+  font-size: 15px;
+  word-wrap: break-word;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.explanationText strong {
+  color: #333;
+  font-weight: 600;
+  display: block;
+  margin: 8px 0 2px 0;
+}
+
+.bulletPoint {
+  margin: 4px 0;
+  padding-left: 0;
+  color: #555;
+  line-height: 1.5;
+}
+
+.breakdownList {
+  display: grid;
+  gap: 16px;
+}
+
+.breakdownItem {
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background: #f8f9fa;
+}
+
+.conceptTitle {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #007acc;
+}
+
+.conceptDescription {
+  margin: 0;
+  color: #555;
+  line-height: 1.4;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .codeExplanation {
+    padding: 16px;
+  }
+  
+  .explanationForm {
+    padding: 20px;
+  }
+  
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+  
+  .codeHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .resultHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+}
