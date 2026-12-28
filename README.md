@@ -1,79 +1,44 @@
 # My Code Assistant
-An AI-powered code development assistant that helps with code generation, explanation, refactoring, debugging, and optimization. Built with React, TypeScript, Node.js, and powered by OpenAI's GPT models.
 
-## Features
-**Smart Search** - Search through code snippets intelligently
-**Code Generation** - Generate code from natural language prompts
-**Code Explanation** - Get plain-English explanations of complex code  
-**Code Refactoring** - Improve code structure and readability
-**Debugging Help** - Identify issues and get fix suggestions
-**Optimization** - Optimize code performance and efficiency
-**Monaco Editor** - VS Code-like editing experience
+Generate code from a prompt, then explain, refactor, debug or optimize it in a workspace built around Monaco Editor.
 
-## Tech Stack
-**Frontend:** React 18, TypeScript, Vite, Monaco Editor
-**Backend:** Node.js, Express, TypeScript, OpenAI API
+![My Code Assistant with a code example and explanation](docs/preview.png)
 
-## Quick Start
+## How it works
 
-### Prerequisites
-Node.js 18+ and npm
-OpenAI API key
+The React and TypeScript frontend offers [16 language options](frontend/src/utils/constants.ts) for generation. A Node.js and Express backend sends prompts to OpenAI and streams responses back to the editor. The browser keeps session history in local storage.
 
-### Installation
+## Run locally
 
-1. Clone and install:
-git clone https://github.com/Achyuta30/my_code_assistant.git
-cd my_code_assistant
+Use Node.js 22, npm and an OpenAI API key. Requests may incur API charges. Use sample code and keep credentials out of prompts and version control.
+
+```sh
+git clone https://github.com/Achyuta30/My-Code-Assistant.git
+cd My-Code-Assistant
 npm run install:all
+```
 
-2. Create `backend/.env` (from `backend/.env.example`):
-OPENAI_API_KEY=your_openai_api_key_here
-PORT=3001
+Copy `backend/.env.example` to `backend/.env`. Set `OPENAI_API_KEY` there and keep the backend on port 3001 for the default Vite proxy.
 
-3. Start the application:
+```sh
 npm run dev
+```
 
-4. Open http://localhost:5173 in your browser
+Open [the editor](http://localhost:5173). Check [backend health](http://localhost:3001/api/health) if the editor cannot reach the server.
 
-## Commands
-`npm run dev` - Start development servers
-`npm run build` - Build for production  
-`npm test` - Run all tests
-`npm run install:all` - Install all dependencies
+Try **Generate a TypeScript function that groups books by author**. Open the explanation tool to see how the function works.
 
-## API Endpoints
-**Base URL:** `http://localhost:3001/api`
+## Development
 
-### AI Features
-`POST /ai/generate` - Generate code from prompts
-`POST /ai/explain` - Explain code functionality  
-`POST /ai/refactor` - Refactor and improve code
-`POST /ai/debug` - Debug code and suggest fixes
-`POST /ai/optimization`- optimize code and explanation
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Build the backend and frontend. |
+| `npm test` | Run backend Jest tests followed by frontend Vitest tests. |
+| `npm run dev:frontend` | Start Vite only. |
+| `npm run dev:backend` | Start the Express service only. |
 
-### Search
-`GET /search` - Search code snippets
-`POST /search/snippets` - Create new snippets
+## API
 
-## Security & Performance
+The [AI router](backend/src/routes/aiRoutes.ts) accepts POST requests under `/api/ai` for `generate`, `explain`, `refactor`, `debug`, `optimize` and `search`. See the [search router](backend/src/routes/search.ts) for the separate search endpoints.
 
-**Security:** Rate limiting, CORS, input validation
-**Performance:** Code splitting, caching, compression
-
-## Troubleshooting
-
-**OpenAI API Issues:**
-Ensure API key is valid and has billing enabled
-Check the key is properly set in `backend/.env`
-
-**Network Errors:**
-Verify backend is running on port 3001
-Check CORS settings match frontend URL
-
-## Contributing
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature-name`
-3. Make your changes and add tests
-4. Run tests: `npm test`
-5. Submit a pull request
+[MIT license](LICENSE)
